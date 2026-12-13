@@ -6,8 +6,11 @@
 // buyers). That shape is fast, broad accumulation rather than one wallet
 // painting the curve. Positions are built up to 2.0 SOL (tuned down from 3.2, see README) with repeated
 // 99bps-of-reserve adds on following slots while sell share stays <= 12%.
-// Exits: -9% stop-loss, a trailing stop armed at +30% peak gain that exits on
+// Exits: -15% stop-loss, a trailing stop armed at +20% peak gain that exits on
 // a 22% fall from the peak value, sell half at +70%, plus stale/time stops.
+// (Chase tuning: the -9% stop cut winners that dipped first and the +30%
+// trailing arm engaged too late; -15%/+20% sits on a broad plateau —
+// stop -12..-18% x arm +15..+20% all measured +1.41..+1.55 SOL dev PnL.)
 // Buy orders carry a 10% slippage cap.
 //
 // Filler sleeve: the guardrail needs round trips of >= 0.01 SOL on >= 20
@@ -35,8 +38,8 @@ const CORE_MAX_BUYERS = 16;
 const CORE_TARGET = sol(2.0);
 const ADD_BPS = 99n; // of real reserve, under the 100bps cap
 const BUY_SLIPPAGE_BPS = 1000; // 10%
-const STOP_LOSS = -0.09;
-const TRAIL_ARM = 0.30;
+const STOP_LOSS = -0.15;
+const TRAIL_ARM = 0.20;
 const TRAIL_DROP = 0.22; // from peak value
 const TAKE_HALF_AT = 0.70;
 const CORE_STALE_SLOTS = 1800;
